@@ -205,16 +205,23 @@ def find_column(dataframe, column_name):
     return None
 
 
+
 def read_dataset(file):
     file_bytes = file.getvalue()
     extension = file.name.lower().split(".")[-1]
 
     if extension == "csv":
         try:
-            return pd.read_csv(io.BytesIO(file_bytes))
+            return pd.read_csv(
+                io.BytesIO(file_bytes),
+                sep=None,
+                engine="python"
+            )
         except UnicodeDecodeError:
             return pd.read_csv(
                 io.BytesIO(file_bytes),
+                sep=None,
+                engine="python",
                 encoding="latin1"
             )
 
@@ -223,6 +230,7 @@ def read_dataset(file):
 
     else:
         raise ValueError("Please upload a CSV or Excel file.")
+
 
 
 def call_nvidia_ai(prompt, system_prompt=None):
